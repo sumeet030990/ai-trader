@@ -1,0 +1,42 @@
+{
+  "name": "datta-able-free-react-admin-templete",
+  "version": "4.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "lint": "oxlint src",
+    "lint:fix": "oxlint --fix src",
+    "prettier": "prettier --write \"src/**/*.{js,jsx,ts,tsx}\"",
+    "preview": "vite preview",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx}\""
+  },
+  "dependencies": {
+    "@fontsource/open-sans": "5.3.1",
+    "@react-google-maps/api": "2.20.8",
+    "apexcharts": "8.10.0",
+    "bootstrap": "5.3.9",
+    "chance": "1.1.13",
+    "formik": "2.4.9",
+    "jsvectormap": "1.7.0",
+    "react": "19.3.1",
+    "react-apexcharts": "2.2.1",
+    "react-bootstrap": "2.10.10",
+    "react-device-detect": "2.2.3",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.93.0",
+    "react-router-dom": "7.18.7",
+    "simplebar-react": "3.3.2",
+    "swr": "2.5.1",
+    "vite": "8.4.2",
+    "vite-jsconfig-paths": "2.0.1",
+    "yup": "1.7.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "oxlint": "1.97.0",
+    "prettier": "3.10.2",
+    "sass": "1.109.0"
+  }
+}

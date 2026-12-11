@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "allowJs": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./node_modules/.tmp/jsconfig.app",
+    "tsBuildInfoFile": "./node_modules/.tmp/jsconfig.app.tsbuildinfo",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "vite.config.mjs"
+  ]
+}

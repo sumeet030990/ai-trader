@@ -6,7 +6,7 @@
   - Frontend stays on React + Bootstrap (spec says MUI).
   - Keep the two repos, be-ai-trader and fe-ai-trader. ML code goes in a folder inside be-ai-trader.
   - Live trading is a gated later epic (11).
-  - Spike 1.1 chose Binance as the first exchange (CoinDCX as fallback) — see [1.1 Recommendation](1-foundations/1.1-research-choose-the-first-exchange/1.1-recommendation-first-exchange.md).
+  - Spike 1.1 chose Binance as the first exchange (CoinDCX as fallback) — see [1.1 Recommendation](../../done/cryptopulse-ai/1-foundations/1.1-research-choose-the-first-exchange/1.1-recommendation-first-exchange.md).
 - **Defaults used:**
   - Acceptance criteria are checklists.
   - Sub-task tags are `[FE]` `[BE]` `[DB]` `[ML]` `[QA]`. Celery workers count as `[BE]`.
@@ -32,7 +32,7 @@
 
 | Order | No. | Ticket | Type | Epic | Points | Depends on |
 |---|---|---|---|---|---|---|
-| 1 | 1.1 | [Research: choose the first exchange](1-foundations/1.1-research-choose-the-first-exchange/1.1-spike-research-choose-the-first-exchange.md) | Spike | 1 Foundations | 2 | — |
+| 1 | 1.1 | [Research: choose the first exchange](../../done/cryptopulse-ai/1-foundations/1.1-research-choose-the-first-exchange/1.1-spike-research-choose-the-first-exchange.md) | Spike | 1 Foundations | 2 | — |
 | 2 | 1.2 | [Remove the sample trades table, routes and tests](1-foundations/1.2-remove-the-sample-trades-table-routes-and-tests/1.2-task-remove-the-sample-trades-table-routes-and-tests.md) | Task | 1 Foundations | 1 | — |
 | 3 | 1.3 | [Add TimescaleDB, Redis, Celery and a backend Dockerfile to Docker Compose](1-foundations/1.3-add-timescaledb-redis-celery-and-a-backend/1.3-task-add-timescaledb-redis-celery-and-a-backend.md) | Task | 1 Foundations | 5 | — |
 | 4 | 1.4 | [Set shared database rules: UUID ids, UTC times, decimals and audit log](1-foundations/1.4-set-shared-database-rules-uuid-ids-utc-times/1.4-task-set-shared-database-rules-uuid-ids-utc-times.md) | Task | 1 Foundations | 3 | 1.2, 1.3 |

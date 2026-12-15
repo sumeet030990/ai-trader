@@ -16,7 +16,7 @@ The backend API for CryptoPulse AI, a crypto trading assistant. Built with FastA
 
 - **Part of:** CryptoPulse AI — system map in `../SYSTEM_CONTEXT.md` (To be decided — not created yet)
 - **Exposes:** REST API (JSON) used by `fe-ai-trader`. Contract is FastAPI's auto-generated OpenAPI at `/openapi.json` (docs at `/docs`).
-- **Consumes:** No other ai-trader component yet. Binance APIs: REST through CCXT, WebSocket through CCXT or dedicated code (decided in 2.1) (spot first, then USDⓈ-M futures; Binance testnets for tests), chosen in spike 1.1 (`docs/backlog/cryptopulse-ai/1-foundations/1.1-research-choose-the-first-exchange/1.1-recommendation-first-exchange.md`). CoinDCX is the fallback.
+- **Consumes:** No other ai-trader component yet. Binance APIs: REST through CCXT, WebSocket through CCXT or dedicated code (decided in 2.1) (spot first, then USDⓈ-M futures; Binance testnets for tests), chosen in spike 1.1 (`docs/done/cryptopulse-ai/1-foundations/1.1-research-choose-the-first-exchange/1.1-recommendation-first-exchange.md`). CoinDCX is the fallback.
 
 ## Goal
 

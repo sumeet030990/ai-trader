@@ -66,7 +66,7 @@ Run from the project root unless noted.
 | New migration | `uv run alembic revision --autogenerate -m "..."` | `README.md` |
 
 - Tests use the real Postgres database from `.env`; each test runs in a transaction that is rolled back. Run `uv run alembic upgrade head` first.
-- Required environment variables (names only, see `.env.example`): `APP_NAME`, `ENVIRONMENT`, `DEBUG`, `API_V1_PREFIX`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `DB_ECHO`, `DB_POOL_SIZE`, `DB_MAX_OVERFLOW`, `CORS_ORIGINS`, `LOG_LEVEL`.
+- Required environment variables (names only, see `.env.example`): `APP_NAME`, `ENVIRONMENT`, `DEBUG`, `API_PREFIX`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `DB_ECHO`, `DB_POOL_SIZE`, `DB_MAX_OVERFLOW`, `CORS_ORIGINS`, `LOG_LEVEL`.
 
 ## Dependency & version policy
 

@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     APP_VERSION: str = "0.1.0"
     ENVIRONMENT: str = "development"
     DEBUG: bool = True
-    API_V1_PREFIX: str = "/api/v1"
+    API_PREFIX: str = "/api"
 
     POSTGRES_HOST: str = "localhost"
     POSTGRES_PORT: int = 5432

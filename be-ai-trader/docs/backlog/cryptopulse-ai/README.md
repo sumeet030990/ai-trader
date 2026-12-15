@@ -97,7 +97,7 @@
 ## Already built
 
 - FastAPI app setup with routes → controllers → services → repositories — `be-ai-trader/app/main.py`
-- `/api/v1` base path and environment settings — `be-ai-trader/app/core/config.py`
+- `/api` base path and environment settings — `be-ai-trader/app/core/config.py`
 - Alembic migrations, pytest and ruff — `be-ai-trader/migrations/`, `be-ai-trader/pyproject.toml`
 
 ## Out of scope

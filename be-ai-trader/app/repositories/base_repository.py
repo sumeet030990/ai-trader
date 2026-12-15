@@ -1,3 +1,4 @@
+import uuid
 from collections.abc import Sequence
 from typing import Any
 
@@ -15,7 +16,7 @@ class BaseRepository[ModelT: Base]:
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
 
-    async def get_by_id(self, obj_id: Any) -> ModelT | None:
+    async def get_by_id(self, obj_id: uuid.UUID) -> ModelT | None:
         return await self.session.get(self.model, obj_id)
 
     async def list(self, skip: int = 0, limit: int = 100) -> Sequence[ModelT]:

@@ -13,7 +13,7 @@
 ### In scope
 - [1.1 Research: choose the first exchange](../../../done/cryptopulse-ai/1-foundations/1.1-research-choose-the-first-exchange/1.1-spike-research-choose-the-first-exchange.md) — Spike, 2 pts
 - [1.2 Remove the sample trades table, routes and tests](1.2-remove-the-sample-trades-table-routes-and-tests/1.2-task-remove-the-sample-trades-table-routes-and-tests.md) — Task, 1 pts
-- [1.3 Add TimescaleDB, Redis, Celery and a backend Dockerfile to Docker Compose](1.3-add-timescaledb-redis-celery-and-a-backend/1.3-task-add-timescaledb-redis-celery-and-a-backend.md) — Task, 5 pts
+- [1.3 Add TimescaleDB, Redis, Celery and a backend Dockerfile to Docker Compose](../../../done/cryptopulse-ai/1-foundations/1.3-add-timescaledb-redis-celery-and-a-backend/1.3-task-add-timescaledb-redis-celery-and-a-backend.md) — Task, 5 pts
 - [1.4 Set shared database rules: UUID ids, UTC times, decimals and audit log](1.4-set-shared-database-rules-uuid-ids-utc-times/1.4-task-set-shared-database-rules-uuid-ids-utc-times.md) — Task, 3 pts
 - [1.5 Trader can register and log in](1.5-trader-can-register-and-log-in/1.5-story-trader-can-register-and-log-in.md) — Story, 8 pts
 - [1.6 Logged-in trader sees the CryptoPulse app shell](1.6-logged-in-trader-sees-the-cryptopulse-app-shell/1.6-story-logged-in-trader-sees-the-cryptopulse-app-shell.md) — Story, 3 pts

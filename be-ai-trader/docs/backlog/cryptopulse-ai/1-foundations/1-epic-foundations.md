@@ -26,5 +26,5 @@
 - Switching the frontend to MUI (team decision: keep Bootstrap).
 
 ### How we'll measure success
-- A new developer can start the full stack with one Docker Compose command.
-- CI runs lint, type checks, tests, security checks and a container build on every pull request.
+- A new developer can start the API, worker and scheduler with one command (`./scripts/dev.sh`).
+- CI runs lint, type checks, tests, and security checks on every pull request.

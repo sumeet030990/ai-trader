@@ -5,11 +5,36 @@ FastAPI backend with an n-tier layout: **route → controller → service → re
 ## Quick start
 
 ```bash
-cp .env.example .env        # then set POSTGRES_PASSWORD etc.
-docker compose up -d db     # start Postgres (or point .env at your own server)
+# One-time set-up (macOS, no Docker needed)
+brew install postgresql@19 redis
+brew services start postgresql@19
+brew services start redis
+cp .env.example .env        # then set POSTGRES_USER, POSTGRES_PASSWORD etc.
+createdb ai_trader          # use the same name as POSTGRES_DB
+
+# Each time you pull new code
 uv sync                     # install packages
 uv run alembic upgrade head # create / update DB tables
-uv run fastapi dev          # http://localhost:8000/docs
+
+# Start the API, worker and scheduler together (Ctrl+C stops all three)
+./scripts/dev.sh            # http://localhost:8000/docs
+```
+
+## Background jobs
+
+Celery runs slow or timed work outside the API. Redis holds the queue of jobs.
+
+- **Worker** runs the jobs. **Beat** (the scheduler) starts them on time. Run only one beat, or jobs run twice.
+- Add a job in `app/worker/tasks.py`. If it runs on a timer, also add it to `beat_schedule` in `app/worker/celery_app.py`.
+- The sample `heartbeat` job logs `Worker heartbeat` every `HEARTBEAT_INTERVAL_SECONDS`.
+- Restart `./scripts/dev.sh` after changing a job. Only the API reloads by itself.
+
+To run one part on its own:
+
+```bash
+uv run fastapi dev
+uv run celery -A app.worker.celery_app worker
+uv run celery -A app.worker.celery_app beat
 ```
 
 ## Project structure
@@ -31,7 +56,9 @@ app/
   controllers/       # maps HTTP input to service calls, builds responses
   services/          # business rules, no HTTP or SQL
   repositories/      # all database access
+  worker/            # Celery app, schedule and background jobs
 migrations/          # Alembic migrations
+scripts/dev.sh       # starts the API, worker and scheduler
 tests/
 ```
 

@@ -1,6 +1,6 @@
 # Project Context: be-ai-trader
 
-_Last updated: 2026-12-11 by Sumeet Jadhav_
+_Last updated: 2026-12-16 by Sumeet Jadhav_
 
 ## Overview
 
@@ -32,8 +32,9 @@ Help a crypto trader find and test trade ideas safely. The backend gathers marke
 | Backend | FastAPI (`fastapi[standard]`), uvicorn | 0.167.0, 0.56.0 |
 | Data access | SQLAlchemy (async) + asyncpg, Alembic migrations | 2.1.10, 0.32.0, 1.20.1 |
 | Config / validation | pydantic, pydantic-settings | 2.14.4, 2.16.4 |
-| Database | PostgreSQL (Docker Compose image) | 17 |
-| Hosting / infra | Docker Compose for local DB; production hosting To be decided | — |
+| Database | PostgreSQL (installed with Homebrew). TimescaleDB is planned in 3.1; 2.32.3 supports Postgres 15–18 only | 19 |
+| Background jobs | Celery (worker + beat), Redis (installed with Homebrew) | 5.7.0, 8.12.2 |
+| Hosting / infra | Local development runs without Docker; production hosting To be decided | — |
 | CI/CD | To be decided | — |
 | Auth provider | To be decided | — |
 | Testing | pytest, pytest-asyncio, httpx `AsyncClient` | 9.2.0, 1.5.0 |
@@ -50,7 +51,6 @@ These files are the source of truth for package versions. Paths are relative to 
 |---|---|
 | `pyproject.toml` | Python version, app and dev dependencies, pytest and ruff settings |
 | `uv.lock` | Exact installed versions (lock file) |
-| `docker-compose.yml` | PostgreSQL image version for local development |
 
 ## Commands
 
@@ -59,14 +59,14 @@ Run from the project root unless noted.
 | Purpose | Command | Source |
 |---|---|---|
 | Install | `uv sync` | `README.md` |
-| Run locally | `docker compose up -d db`, then `uv run alembic upgrade head`, then `uv run fastapi dev` (http://localhost:8000/docs) | `README.md` |
+| Run locally | Start Postgres and Redis (`brew services start ...`), then `uv run alembic upgrade head`, then `./scripts/dev.sh` (API, worker and beat; http://localhost:8000/docs) | `README.md` |
 | Test | `uv run pytest`; single test: `uv run pytest tests/test_file.py::test_name` | `README.md` |
 | Lint / format | `uv run ruff check . --fix`; `uv run ruff format .` | `README.md` |
 | Build | Not applicable | — |
 | New migration | `uv run alembic revision --autogenerate -m "..."` | `README.md` |
 
 - Tests use the real Postgres database from `.env`; each test runs in a transaction that is rolled back. Run `uv run alembic upgrade head` first.
-- Required environment variables (names only, see `.env.example`): `APP_NAME`, `ENVIRONMENT`, `DEBUG`, `API_PREFIX`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `DB_ECHO`, `DB_POOL_SIZE`, `DB_MAX_OVERFLOW`, `CORS_ORIGINS`, `LOG_LEVEL`.
+- Required environment variables (names only, see `.env.example`): `APP_NAME`, `ENVIRONMENT`, `DEBUG`, `API_PREFIX`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `DB_ECHO`, `DB_POOL_SIZE`, `DB_MAX_OVERFLOW`, `REDIS_URL`, `HEARTBEAT_INTERVAL_SECONDS`, `CORS_ORIGINS`, `LOG_LEVEL`.
 
 ## Dependency & version policy
 
@@ -86,6 +86,7 @@ When writing or changing code for this project:
   - `app/controllers/` — maps HTTP input to service calls, builds responses.
   - `app/services/` — business rules; no HTTP or SQL.
   - `app/repositories/` — all database access.
+  - `app/worker/` — Celery app, schedule and jobs; jobs call services, like controllers do.
 - **Wiring:** provider functions in `app/core/dependencies.py`.
 - **Adding a feature:**
   1. Model in `app/models/` and import it in `app/models/__init__.py`.
@@ -106,3 +107,4 @@ Who provided or changed these details, so they can be verified later. Add a row 
 |---|---|---|
 | 2026-12-11 | Sumeet Jadhav | Initial context created |
 | 2026-12-11 | Sumeet Jadhav (spike 1.1) | Consumes: first exchange set to Binance (REST via CCXT; WebSocket via CCXT or dedicated code); CoinDCX fallback |
+| 2026-12-16 | Sumeet Jadhav (task 1.3) | No Docker for local development; added Redis and Celery; Postgres 19 locally; TimescaleDB moved to 3.1 |

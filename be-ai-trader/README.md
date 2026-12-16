@@ -48,7 +48,8 @@ app/
     exceptions.py    # AppException types + handlers
     logging.py
   db/
-    base.py          # SQLAlchemy Base + timestamp mixin
+    base.py          # SQLAlchemy Base, BaseEntity (UUID id + UTC times) and mixins
+    types.py         # exact decimal and UTC time column types
     session.py       # async Postgres engine (asyncpg) + per-request session
   models/            # SQLAlchemy tables
   schemas/           # Pydantic request/response models
@@ -61,6 +62,13 @@ migrations/          # Alembic migrations
 scripts/dev.sh       # starts the API, worker and scheduler
 tests/
 ```
+
+## Database rules
+
+- **Ids and times:** start most tables from `BaseEntity` in `app/db/base.py`. It adds a UUID id and UTC `created_at` / `updated_at`. Needs Postgres 18 or newer.
+- **Times:** always include a time zone, e.g. `datetime.now(UTC)`. Times without one are rejected.
+- **Money and quantities:** use `Mapped[Decimal]`, stored as `NUMERIC(38, 18)`. Floats are rejected.
+- **Audit log:** call `AuditService.record(...)`. It saves with your own change. Rows in `audit_logs` can't be changed or deleted, so never put secrets in `details`.
 
 ## Adding a new feature
 

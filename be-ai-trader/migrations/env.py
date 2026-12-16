@@ -1,5 +1,6 @@
 import asyncio
 from logging.config import fileConfig
+from typing import Any, Literal
 
 from alembic import context
 from sqlalchemy import pool
@@ -9,6 +10,8 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 import app.models  # noqa: F401  (registers models)
 from app.core.config import settings
 from app.db.base import Base
+from app.db.session import DB_CONNECT_ARGS
+from app.db.types import DecimalNumeric, UTCDateTime
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -32,6 +35,13 @@ target_metadata = Base.metadata
 # ... etc.
 
 
+def render_item(type_: str, obj: Any, _: Any) -> str | Literal[False]:
+    """Write our own column types as plain SQLAlchemy ones, so migrations don't import app code."""
+    if type_ == "type" and isinstance(obj, DecimalNumeric | UTCDateTime):
+        return f"sa.{obj.impl!r}"
+    return False
+
+
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.
 
@@ -49,6 +59,7 @@ def run_migrations_offline() -> None:
         url=url,
         target_metadata=target_metadata,
         literal_binds=True,
+        render_item=render_item,
         dialect_opts={"paramstyle": "named"},
     )
 
@@ -57,7 +68,11 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection: Connection) -> None:
-    context.configure(connection=connection, target_metadata=target_metadata)
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        render_item=render_item,
+    )
 
     with context.begin_transaction():
         context.run_migrations()
@@ -73,6 +88,7 @@ async def run_async_migrations() -> None:
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        connect_args=DB_CONNECT_ARGS,
     )
 
     async with connectable.connect() as connection:

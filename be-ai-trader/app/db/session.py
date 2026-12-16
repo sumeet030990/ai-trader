@@ -8,8 +8,12 @@ from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
+# Run every connection in UTC, so SQL dates and day boundaries are UTC too.
+DB_CONNECT_ARGS = {"server_settings": {"timezone": "UTC"}}
+
 engine = create_async_engine(
     settings.DATABASE_URL,
+    connect_args=DB_CONNECT_ARGS,
     echo=settings.DB_ECHO,
     pool_size=settings.DB_POOL_SIZE,
     max_overflow=settings.DB_MAX_OVERFLOW,

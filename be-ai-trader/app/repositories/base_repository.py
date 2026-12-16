@@ -8,8 +8,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.base import Base
 
 
-class BaseRepository[ModelT: Base]:
-    """Generic data-access methods. Only this layer talks to the database."""
+class AppendOnlyRepository[ModelT: Base]:
+    """Read and add rows only, for tables whose rows must never change."""
 
     model: type[ModelT]
 
@@ -29,6 +29,10 @@ class BaseRepository[ModelT: Base]:
         await self.session.flush()
         await self.session.refresh(obj)
         return obj
+
+
+class BaseRepository[ModelT: Base](AppendOnlyRepository[ModelT]):
+    """Generic data-access methods. Only this layer talks to the database."""
 
     async def update(self, obj: ModelT, data: dict[str, Any]) -> ModelT:
         for key, value in data.items():

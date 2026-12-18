@@ -11,7 +11,7 @@
 - Market data, paper trading and later live trading all go through the exchange adapter.
 
 ### In scope
-- [2.1 Build the exchange adapter interface and the first adapter](2.1-build-the-exchange-adapter-interface-and-the/2.1-task-build-the-exchange-adapter-interface-and-the.md) — Task, 8 pts
+- [2.1 Build the exchange adapter interface and the first adapter](../../../done/cryptopulse-ai/2-exchange-connection-and-account-settings/2.1-build-the-exchange-adapter-interface-and-the/2.1-task-build-the-exchange-adapter-interface-and-the.md) — Task, 8 pts
 - [2.2 Research: how to encrypt exchange credentials](2.2-research-how-to-encrypt-exchange-credentials/2.2-spike-research-how-to-encrypt-exchange-credentials.md) — Spike, 2 pts
 - [2.3 Trader can connect an exchange account](2.3-trader-can-connect-an-exchange-account/2.3-story-trader-can-connect-an-exchange-account.md) — Story, 8 pts
 - [2.4 Trader can list, re-test and disconnect exchange accounts](2.4-trader-can-list-re-test-and-disconnect-exchange/2.4-story-trader-can-list-re-test-and-disconnect-exchange.md) — Story, 3 pts

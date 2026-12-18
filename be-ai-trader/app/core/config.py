@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import PositiveInt, computed_field
+from pydantic import PositiveInt, SecretStr, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -35,6 +35,14 @@ class Settings(BaseSettings):
     # Redis holds the queue of background jobs for Celery.
     REDIS_URL: str = "redis://localhost:6379/0"
     HEARTBEAT_INTERVAL_SECONDS: PositiveInt = 60
+
+    # Binance real-account keys. The contract tests only read balance and positions with them.
+    # Turn withdrawals off on this key; the adapter refuses to place orders in live mode.
+    BINANCE_API_KEY: SecretStr = SecretStr("")
+    BINANCE_API_SECRET: SecretStr = SecretStr("")
+    # Binance demo trading keys (pretend money), used by the order contract tests.
+    BINANCE_DEMO_API_KEY: SecretStr = SecretStr("")
+    BINANCE_DEMO_API_SECRET: SecretStr = SecretStr("")
 
     CORS_ORIGINS: list[str] = ["http://localhost:3000"]
     LOG_LEVEL: str = "INFO"

@@ -37,6 +37,25 @@ uv run celery -A app.worker.celery_app worker
 uv run celery -A app.worker.celery_app beat
 ```
 
+## Exchange adapters
+
+All exchange access goes through `ExchangeAdapter` in `app/exchanges/base.py`.
+
+- `BinanceAdapter(MarketType.SPOT or FUTURES, mode=ExchangeMode.LIVE or DEMO, credentials=...)`.
+- Public data (markets, ticker, order book, candles) needs no keys.
+- Balance, orders and positions need keys. Placing or cancelling orders in `LIVE` mode is turned off.
+- Use one adapter per process and close it (`async with`). Rate-limit waiting is per adapter.
+- Contract tests call Binance for real and are not part of `uv run pytest`:
+
+```bash
+uv run pytest -m network    # public tests always; account tests need keys in .env
+```
+
+- `BINANCE_API_KEY` / `BINANCE_API_SECRET`: real-account keys. Tests only read balance and
+  positions with them, never place orders. Turn withdrawals off on this key.
+- `BINANCE_DEMO_API_KEY` / `BINANCE_DEMO_API_SECRET`: demo trading keys (pretend money, made at
+  demo.binance.com). The order tests place, cancel and close small orders with them.
+
 ## Project structure
 
 ```
@@ -47,6 +66,7 @@ app/
     dependencies.py  # wires route -> controller -> service -> repository
     exceptions.py    # AppException types + handlers
     logging.py
+  exchanges/         # exchange adapter interface and the Binance adapter (CCXT)
   db/
     base.py          # SQLAlchemy Base, BaseEntity (UUID id + UTC times) and mixins
     types.py         # exact decimal and UTC time column types

@@ -5,6 +5,7 @@ requires-python = ">=3.13"
 dependencies = [
     "alembic>=1.20.1",
     "asyncpg>=0.32.0",
+    "ccxt>=4.5.97",
     "celery[redis]>=5.7.0",
     "fastapi[standard]>=0.167.0",
     "pydantic-settings>=2.16.4",
@@ -25,6 +26,9 @@ entrypoint = "app.main:app"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+# Tests that call real exchanges run only with `uv run pytest -m network`.
+markers = ["network: calls a real exchange over the internet"]
+addopts = "-rs -m 'not network'"
 
 [tool.ruff]
 line-length = 100

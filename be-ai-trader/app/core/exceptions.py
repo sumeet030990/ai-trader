@@ -24,6 +24,45 @@ class ConflictException(AppException):
     status_code = status.HTTP_409_CONFLICT
 
 
+class ExchangeException(AppException):
+    """An exchange call failed. The more specific errors below extend it."""
+
+    status_code = status.HTTP_502_BAD_GATEWAY
+
+
+class ExchangeUnavailableException(ExchangeException):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+
+
+class ExchangeRateLimitException(ExchangeException):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+
+
+class ExchangeAuthException(ExchangeException):
+    # Not 401: that would tell the web app that the trader is logged out.
+    status_code = status.HTTP_400_BAD_REQUEST
+
+
+class ExchangeNotSupportedException(ExchangeException):
+    status_code = status.HTTP_400_BAD_REQUEST
+
+
+class OrderRejectedException(ExchangeException):
+    """The exchange did not accept the order."""
+
+    status_code = status.HTTP_422_UNPROCESSABLE_CONTENT
+
+
+class OrderOutcomeUnknownException(ExchangeException):
+    """The order may or may not exist. Check its status before sending it again."""
+
+    status_code = status.HTTP_504_GATEWAY_TIMEOUT
+
+    def __init__(self, message: str, client_order_id: str) -> None:
+        self.client_order_id = client_order_id
+        super().__init__(message)
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppException)
     async def app_exception_handler(_: Request, exc: AppException) -> JSONResponse:

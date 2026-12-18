@@ -1,6 +1,6 @@
 # Project Context: be-ai-trader
 
-_Last updated: 2026-12-16 by Sumeet Jadhav_
+_Last updated: 2026-12-18 by Sumeet Jadhav_
 
 ## Overview
 
@@ -16,7 +16,7 @@ The backend API for CryptoPulse AI, a crypto trading assistant. Built with FastA
 
 - **Part of:** CryptoPulse AI — system map in `../SYSTEM_CONTEXT.md` (To be decided — not created yet)
 - **Exposes:** REST API (JSON) used by `fe-ai-trader`. Contract is FastAPI's auto-generated OpenAPI at `/openapi.json` (docs at `/docs`).
-- **Consumes:** No other ai-trader component yet. Binance APIs: REST through CCXT, WebSocket through CCXT or dedicated code (decided in 2.1) (spot first, then USDⓈ-M futures; Binance testnets for tests), chosen in spike 1.1 (`docs/done/cryptopulse-ai/1-foundations/1.1-research-choose-the-first-exchange/1.1-recommendation-first-exchange.md`). CoinDCX is the fallback.
+- **Consumes:** No other ai-trader component yet. Binance APIs: REST through CCXT, WebSocket through CCXT or dedicated code (decided in 2.1) (spot and USDⓈ-M futures; Binance demo trading for tests), chosen in spike 1.1 (`docs/done/cryptopulse-ai/1-foundations/1.1-research-choose-the-first-exchange/1.1-recommendation-first-exchange.md`). CoinDCX is the fallback.
 
 ## Goal
 
@@ -33,6 +33,7 @@ Help a crypto trader find and test trade ideas safely. The backend gathers marke
 | Data access | SQLAlchemy (async) + asyncpg, Alembic migrations | 2.1.10, 0.32.0, 1.20.1 |
 | Config / validation | pydantic, pydantic-settings | 2.14.4, 2.16.4 |
 | Database | PostgreSQL (installed with Homebrew). TimescaleDB is planned in 3.1; 2.32.3 supports Postgres 15–18 only | 19 |
+| Exchange access | ccxt | 4.5.97 |
 | Background jobs | Celery (worker + beat), Redis (installed with Homebrew) | 5.7.0, 8.12.2 |
 | Hosting / infra | Local development runs without Docker; production hosting To be decided | — |
 | CI/CD | To be decided | — |
@@ -60,13 +61,13 @@ Run from the project root unless noted.
 |---|---|---|
 | Install | `uv sync` | `README.md` |
 | Run locally | Start Postgres and Redis (`brew services start ...`), then `uv run alembic upgrade head`, then `./scripts/dev.sh` (API, worker and beat; http://localhost:8000/docs) | `README.md` |
-| Test | `uv run pytest`; single test: `uv run pytest tests/test_file.py::test_name` | `README.md` |
+| Test | `uv run pytest`; single test: `uv run pytest tests/test_file.py::test_name`; exchange contract tests (real network): `uv run pytest -m network` | `README.md` |
 | Lint / format | `uv run ruff check . --fix`; `uv run ruff format .` | `README.md` |
 | Build | Not applicable | — |
 | New migration | `uv run alembic revision --autogenerate -m "..."` | `README.md` |
 
 - Tests use the real Postgres database from `.env`; each test runs in a transaction that is rolled back. Run `uv run alembic upgrade head` first.
-- Required environment variables (names only, see `.env.example`): `APP_NAME`, `ENVIRONMENT`, `DEBUG`, `API_PREFIX`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `DB_ECHO`, `DB_POOL_SIZE`, `DB_MAX_OVERFLOW`, `REDIS_URL`, `HEARTBEAT_INTERVAL_SECONDS`, `CORS_ORIGINS`, `LOG_LEVEL`.
+- Required environment variables (names only, see `.env.example`): `APP_NAME`, `ENVIRONMENT`, `DEBUG`, `API_PREFIX`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `DB_ECHO`, `DB_POOL_SIZE`, `DB_MAX_OVERFLOW`, `REDIS_URL`, `HEARTBEAT_INTERVAL_SECONDS`, `CORS_ORIGINS`, `LOG_LEVEL`. Optional: `BINANCE_API_KEY`, `BINANCE_API_SECRET` (Binance real-account keys, read-only use in contract tests), `BINANCE_DEMO_API_KEY`, `BINANCE_DEMO_API_SECRET` (Binance demo trading keys, for the order contract tests).
 
 ## Dependency & version policy
 
@@ -86,6 +87,7 @@ When writing or changing code for this project:
   - `app/controllers/` — maps HTTP input to service calls, builds responses.
   - `app/services/` — business rules; no HTTP or SQL.
   - `app/repositories/` — all database access.
+  - `app/exchanges/` — exchange adapters (one interface, one class per exchange); services and jobs call them.
   - `app/worker/` — Celery app, schedule and jobs; jobs call services, like controllers do.
 - **Wiring:** provider functions in `app/core/dependencies.py`.
 - **Adding a feature:**
@@ -108,3 +110,4 @@ Who provided or changed these details, so they can be verified later. Add a row 
 | 2026-12-11 | Sumeet Jadhav | Initial context created |
 | 2026-12-11 | Sumeet Jadhav (spike 1.1) | Consumes: first exchange set to Binance (REST via CCXT; WebSocket via CCXT or dedicated code); CoinDCX fallback |
 | 2026-12-16 | Sumeet Jadhav (task 1.3) | No Docker for local development; added Redis and Celery; Postgres 19 locally; TimescaleDB moved to 3.1 |
+| 2026-12-18 | Sumeet Jadhav (task 2.1) | Added ccxt and `app/exchanges/`; Binance demo trading for tests; network contract test command |

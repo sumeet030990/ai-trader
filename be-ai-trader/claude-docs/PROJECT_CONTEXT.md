@@ -1,6 +1,6 @@
 # Project Context: be-ai-trader
 
-_Last updated: 2026-12-18 by Sumeet Jadhav_
+_Last updated: 2026-12-20 by Sumeet Jadhav_
 
 ## Overview
 
@@ -100,6 +100,7 @@ When writing or changing code for this project:
 - **Errors:** `AppException` types and handlers in `app/core/exceptions.py`.
 - **Lint:** ruff, line length 100, target `py313`, rules `E, F, I, B, UP, SIM`; `migrations/versions` excluded.
 - **Backlog:** tickets live in `docs/backlog/cryptopulse-ai/`.
+- **Exchange keys:** one user (the owner). Binance keys are read from settings (`.env` locally, the host's secret manager in production), never stored in the database, never logged or returned (spike 2.2).
 
 ## Change log
 
@@ -111,3 +112,4 @@ Who provided or changed these details, so they can be verified later. Add a row 
 | 2026-12-11 | Sumeet Jadhav (spike 1.1) | Consumes: first exchange set to Binance (REST via CCXT; WebSocket via CCXT or dedicated code); CoinDCX fallback |
 | 2026-12-16 | Sumeet Jadhav (task 1.3) | No Docker for local development; added Redis and Celery; Postgres 19 locally; TimescaleDB moved to 3.1 |
 | 2026-12-18 | Sumeet Jadhav (task 2.1) | Added ccxt and `app/exchanges/`; Binance demo trading for tests; network contract test command |
+| 2026-12-20 | Sumeet Jadhav (spike 2.2) | One user; exchange keys stay in settings, never in the database; no key-management service |

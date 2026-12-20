@@ -1,11 +1,12 @@
 # Backlog: CryptoPulse AI
 
 - **Source:** CryptoPulse_AI_Technical_Specification.docx (version 1.0)
-- **Totals:** 11 epics, 37 stories, 20 tasks, 4 spikes, 113 sub-tasks — 294 points (suggested; the team confirms them)
+- **Totals:** 11 epics, 36 stories, 20 tasks, 4 spikes, 110 sub-tasks — 288 points (2.4 dropped and 2.3 shrunk after spike 2.2) (suggested; the team confirms them)
 - **Decisions taken while building it:**
   - Frontend stays on React + Bootstrap (spec says MUI).
   - Keep the two repos, be-ai-trader and fe-ai-trader. ML code goes in a folder inside be-ai-trader.
   - Live trading is a gated later epic (11).
+  - Spike 2.2: one user, Binance key in `.env` or the host's secret manager, never in the database — see [2.2 Recommendation](2-exchange-connection-and-account-settings/2.2-research-how-to-encrypt-exchange-credentials/2.2-recommendation-credential-storage.md).
   - Spike 1.1 chose Binance as the first exchange (CoinDCX as fallback) — see [1.1 Recommendation](../../done/cryptopulse-ai/1-foundations/1.1-research-choose-the-first-exchange/1.1-recommendation-first-exchange.md).
 - **Defaults used:**
   - Acceptance criteria are checklists.
@@ -17,7 +18,7 @@
 ## Epics
 
 - [1 Foundations](1-foundations/1-epic-foundations.md) — 33 pts
-- [2 Exchange connection and account settings](2-exchange-connection-and-account-settings/2-epic-exchange-connection-and-account-settings.md) — 24 pts
+- [2 Exchange connection and account settings](2-exchange-connection-and-account-settings/2-epic-exchange-connection-and-account-settings.md) — 18 pts
 - [3 Market data](3-market-data/3-epic-market-data.md) — 39 pts
 - [4 Intelligence and opportunity scanner](4-intelligence-and-opportunity-scanner/4-epic-intelligence-and-opportunity-scanner.md) — 31 pts
 - [5 AI predictions](5-ai-predictions/5-epic-ai-predictions.md) — 30 pts
@@ -64,8 +65,8 @@
 | 30 | 6.1 | [Team can run a historical backtest with costs](6-backtesting/6.1-team-can-run-a-historical-backtest-with-costs/6.1-story-team-can-run-a-historical-backtest-with-costs.md) | Story | 6 Backtesting | 8 | 5.4 |
 | 31 | 6.2 | [Trader can view backtest results](6-backtesting/6.2-trader-can-view-backtest-results/6.2-story-trader-can-view-backtest-results.md) | Story | 6 Backtesting | 5 | 6.1, 1.6 |
 | 32 | 2.2 | [Research: how to encrypt exchange credentials](2-exchange-connection-and-account-settings/2.2-research-how-to-encrypt-exchange-credentials/2.2-spike-research-how-to-encrypt-exchange-credentials.md) | Spike | 2 Exchange connection and account settings | 2 | 1.3 |
-| 33 | 2.3 | [Trader can connect an exchange account](2-exchange-connection-and-account-settings/2.3-trader-can-connect-an-exchange-account/2.3-story-trader-can-connect-an-exchange-account.md) | Story | 2 Exchange connection and account settings | 8 | 2.1, 2.2, 1.6 |
-| 34 | 2.4 | [Trader can list, re-test and disconnect exchange accounts](2-exchange-connection-and-account-settings/2.4-trader-can-list-re-test-and-disconnect-exchange/2.4-story-trader-can-list-re-test-and-disconnect-exchange.md) | Story | 2 Exchange connection and account settings | 3 | 2.3 |
+| 33 | 2.3 | [Trader can check the configured exchange key](2-exchange-connection-and-account-settings/2.3-trader-can-connect-an-exchange-account/2.3-story-trader-can-connect-an-exchange-account.md) | Story | 2 Exchange connection and account settings | 5 | 2.1, 2.2, 1.6 |
+| 34 | 2.4 | [Dropped — Trader can list, re-test and disconnect exchange accounts](2-exchange-connection-and-account-settings/2.4-trader-can-list-re-test-and-disconnect-exchange/2.4-story-trader-can-list-re-test-and-disconnect-exchange.md) | Story | 2 Exchange connection and account settings | 0 | 2.3 |
 | 35 | 2.5 | [Trader can set trading preferences and trading mode](2-exchange-connection-and-account-settings/2.5-trader-can-set-trading-preferences-and-trading/2.5-story-trader-can-set-trading-preferences-and-trading.md) | Story | 2 Exchange connection and account settings | 3 | 1.6 |
 | 36 | 7.1 | [Trader can create, edit, enable and disable strategies](7-strategies-and-signals/7.1-trader-can-create-edit-enable-and-disable/7.1-story-trader-can-create-edit-enable-and-disable.md) | Story | 7 Strategies and signals | 5 | 1.6 |
 | 37 | 8.1 | [Trader can set risk limits and capital allocation](8-risk-management/8.1-trader-can-set-risk-limits-and-capital-allocation/8.1-story-trader-can-set-risk-limits-and-capital-allocation.md) | Story | 8 Risk management | 5 | 2.5 |

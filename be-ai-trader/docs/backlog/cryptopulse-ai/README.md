@@ -6,7 +6,7 @@
   - Frontend stays on React + Bootstrap (spec says MUI).
   - Keep the two repos, be-ai-trader and fe-ai-trader. ML code goes in a folder inside be-ai-trader.
   - Live trading is a gated later epic (11).
-  - Spike 2.2: one user, Binance key in `.env` or the host's secret manager, never in the database — see [2.2 Recommendation](2-exchange-connection-and-account-settings/2.2-research-how-to-encrypt-exchange-credentials/2.2-recommendation-credential-storage.md).
+  - Spike 2.2: one user, Binance key in `.env` or the host's secret manager, never in the database — see [2.2 Recommendation](../../done/cryptopulse-ai/2-exchange-connection-and-account-settings/2.2-research-how-to-encrypt-exchange-credentials/2.2-recommendation-credential-storage.md).
   - Spike 1.1 chose Binance as the first exchange (CoinDCX as fallback) — see [1.1 Recommendation](../../done/cryptopulse-ai/1-foundations/1.1-research-choose-the-first-exchange/1.1-recommendation-first-exchange.md).
 - **Defaults used:**
   - Acceptance criteria are checklists.
@@ -64,7 +64,7 @@
 | 29 | 5.7 | [Trader can see model status and prediction performance](5-ai-predictions/5.7-trader-can-see-model-status-and-prediction/5.7-story-trader-can-see-model-status-and-prediction.md) | Story | 5 AI predictions | 3 | 5.6 |
 | 30 | 6.1 | [Team can run a historical backtest with costs](6-backtesting/6.1-team-can-run-a-historical-backtest-with-costs/6.1-story-team-can-run-a-historical-backtest-with-costs.md) | Story | 6 Backtesting | 8 | 5.4 |
 | 31 | 6.2 | [Trader can view backtest results](6-backtesting/6.2-trader-can-view-backtest-results/6.2-story-trader-can-view-backtest-results.md) | Story | 6 Backtesting | 5 | 6.1, 1.6 |
-| 32 | 2.2 | [Research: how to encrypt exchange credentials](2-exchange-connection-and-account-settings/2.2-research-how-to-encrypt-exchange-credentials/2.2-spike-research-how-to-encrypt-exchange-credentials.md) | Spike | 2 Exchange connection and account settings | 2 | 1.3 |
+| 32 | 2.2 | [Research: how to encrypt exchange credentials](../../done/cryptopulse-ai/2-exchange-connection-and-account-settings/2.2-research-how-to-encrypt-exchange-credentials/2.2-spike-research-how-to-encrypt-exchange-credentials.md) | Spike | 2 Exchange connection and account settings | 2 | 1.3 |
 | 33 | 2.3 | [Trader can check the configured exchange key](2-exchange-connection-and-account-settings/2.3-trader-can-connect-an-exchange-account/2.3-story-trader-can-connect-an-exchange-account.md) | Story | 2 Exchange connection and account settings | 5 | 2.1, 2.2, 1.6 |
 | 34 | 2.4 | [Dropped — Trader can list, re-test and disconnect exchange accounts](2-exchange-connection-and-account-settings/2.4-trader-can-list-re-test-and-disconnect-exchange/2.4-story-trader-can-list-re-test-and-disconnect-exchange.md) | Story | 2 Exchange connection and account settings | 0 | 2.3 |
 | 35 | 2.5 | [Trader can set trading preferences and trading mode](2-exchange-connection-and-account-settings/2.5-trader-can-set-trading-preferences-and-trading/2.5-story-trader-can-set-trading-preferences-and-trading.md) | Story | 2 Exchange connection and account settings | 3 | 1.6 |

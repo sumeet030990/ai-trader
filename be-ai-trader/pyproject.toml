@@ -8,7 +8,9 @@ dependencies = [
     "ccxt>=4.5.97",
     "celery[redis]>=5.7.0",
     "fastapi[standard]>=0.167.0",
+    "pwdlib[argon2]>=0.4.2",
     "pydantic-settings>=2.16.4",
+    "pyjwt>=2.15.1",
     "sqlalchemy[asyncio]>=2.1.10",
 ]
 

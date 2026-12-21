@@ -20,6 +20,16 @@ class NotFoundException(AppException):
     status_code = status.HTTP_404_NOT_FOUND
 
 
+class UnauthorizedException(AppException):
+    """Not logged in, or the token is missing, expired or invalid."""
+
+    status_code = status.HTTP_401_UNAUTHORIZED
+
+
+class ForbiddenException(AppException):
+    status_code = status.HTTP_403_FORBIDDEN
+
+
 class ConflictException(AppException):
     status_code = status.HTTP_409_CONFLICT
 
@@ -66,7 +76,10 @@ class OrderOutcomeUnknownException(ExchangeException):
 def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppException)
     async def app_exception_handler(_: Request, exc: AppException) -> JSONResponse:
-        return JSONResponse(status_code=exc.status_code, content={"detail": exc.message})
+        headers = {"WWW-Authenticate": "Bearer"} if isinstance(exc, UnauthorizedException) else None
+        return JSONResponse(
+            status_code=exc.status_code, content={"detail": exc.message}, headers=headers
+        )
 
     @app.exception_handler(Exception)
     async def unhandled_exception_handler(_: Request, exc: Exception) -> JSONResponse:

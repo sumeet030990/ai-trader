@@ -44,6 +44,13 @@ class Settings(BaseSettings):
     BINANCE_DEMO_API_KEY: SecretStr = SecretStr("")
     BINANCE_DEMO_API_SECRET: SecretStr = SecretStr("")
 
+    # Signs login tokens. Use a long random value, e.g. `openssl rand -hex 32`.
+    JWT_SECRET_KEY: SecretStr = SecretStr("")
+    ACCESS_TOKEN_EXPIRE_MINUTES: PositiveInt = 15
+    REFRESH_TOKEN_EXPIRE_DAYS: PositiveInt = 7
+    # The app has one user. Turn this on to create the account, then turn it off again.
+    ALLOW_REGISTRATION: bool = False
+
     CORS_ORIGINS: list[str] = ["http://localhost:3000"]
     LOG_LEVEL: str = "INFO"
 

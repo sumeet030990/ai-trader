@@ -5,7 +5,11 @@ so nothing a test writes is ever saved. Tables must already exist
 (run `uv run alembic upgrade head` first).
 """
 
+import os
 from collections.abc import AsyncIterator
+
+# Made-up signing key for tests, set before the app reads its settings.
+os.environ["JWT_SECRET_KEY"] = "test-only-secret-0123456789abcdef0123456789abcdef"
 
 import pytest
 from httpx import ASGITransport, AsyncClient

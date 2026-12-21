@@ -6,10 +6,14 @@ from sqlalchemy import func, select
 
 from app.core.dependencies import get_audit_service
 from app.models.audit_log import AuditLog
+from app.repositories.user_repository import UserRepository
 
 
 async def test_record_saves_who_what_and_when(db_session):
-    user_id, order_id = uuid.uuid4(), uuid.uuid4()
+    user = await UserRepository(db_session).create(
+        {"email": "audit-user@example.com", "password_hash": "not-a-real-hash"}
+    )
+    user_id, order_id = user.id, uuid.uuid4()
     saved = await get_audit_service(db_session).record(
         action="order.approved",
         user_id=user_id,
